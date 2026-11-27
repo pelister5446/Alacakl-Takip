@@ -114,7 +114,7 @@ fun RatesDialog(onDismiss: () -> Unit) {
         confirmButton = {
             TextButton(onClick = {
                 val parsed = texts.mapNotNull { (a, t) -> Money.parse(t)?.takeIf { it > 0 }?.let { a to it } }.toMap()
-                Store.setRates(parsed)
+                Store.updateRates(parsed)
                 onDismiss()
             }) { Text("Kaydet") }
         },
