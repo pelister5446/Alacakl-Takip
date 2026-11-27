@@ -116,7 +116,7 @@ object Store {
             .associateWith { sums[it.ordinal] }
     }
 
-    fun setRates(newRates: Map<Asset, Double>) {
+    fun updateRates(newRates: Map<Asset, Double>) {
         rates = newRates.filterKeys { it != Asset.TRY }
         save()
     }
